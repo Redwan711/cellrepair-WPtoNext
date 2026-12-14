@@ -4,6 +4,7 @@ import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Phone } from "lucide-react";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -13,14 +14,6 @@ const navItems = [
   { label: "Warranty & terms", href: "/warranty-terms" },
   { label: "Blog", href: "/blog" },
 ];
-
-function PhoneIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="header-phone-icon">
-      <path d="M6.6 2.8 9.3 2l2.2 5.3-2.1 1.7a15.8 15.8 0 0 0 5.6 5.6l1.7-2.1 5.3 2.2-.8 2.7a2.4 2.4 0 0 1-2.6 1.7C10.4 18.1 5.9 13.6 4.9 5.4a2.4 2.4 0 0 1 1.7-2.6Z" />
-    </svg>
-  );
-}
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -71,12 +64,12 @@ export default function Header() {
       <div className="header-promo">
         <div className="header-container container mx-auto header-promo__inner">
           <a className="header-promo__phone" href="tel:+16195139994" data-header-animate>
-            <PhoneIcon />
+            <Phone aria-hidden="true" className="header-phone-icon" />
             <span>Get a quote, call/text: <strong>+1 (619) 513-9994</strong></span>
           </a>
           <Link href="/book-a-place" className="header-book-link" data-header-animate>
             Book now
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -123,7 +116,7 @@ export default function Header() {
                 ))}
                 <li className="header-nav__mobile-cta">
                   <Link href="/book-a-place" className="header-cta" onClick={closeMenu}>
-                    Get a repair quote <span aria-hidden="true">↗</span>
+                    Get a repair quote <ArrowUpRight aria-hidden="true" />
                   </Link>
                 </li>
               </ul>

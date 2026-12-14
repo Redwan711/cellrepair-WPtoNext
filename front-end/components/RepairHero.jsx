@@ -3,6 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 
 const supportedDevices = [
   { name: "iPhone", tag: "Screen & Battery in 20m" },
@@ -120,13 +131,16 @@ export default function RepairHero() {
 
           <div className="hidden sm:flex items-center gap-6 text-xs text-neutral-500">
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">⚡</span> 20–30 Min Express Service
+              <Zap aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              20–30 Min Express Service
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">🛡️</span> Parts Warranty Included
+              <ShieldCheck aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Parts Warranty Included
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">📍</span> Otay Ranch Town Center
+              <MapPin aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Otay Ranch Town Center
             </span>
           </div>
         </div>
@@ -171,17 +185,7 @@ export default function RepairHero() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-14 h-14 rounded-2xl bg-[#f11d4b]/10 border border-[#f11d4b]/20 flex items-center justify-center text-[#f11d4b] shadow-xs group-hover:scale-105 transition-transform">
-                  <svg
-                    className="w-6 h-6"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
+                  <Phone aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                   FASTEST RESPONSE
@@ -205,24 +209,37 @@ export default function RepairHero() {
                 className="inline-flex items-center justify-between w-full py-4 px-6 rounded-2xl text-sm font-bold uppercase tracking-wider text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all shadow-lg shadow-[#f11d4b]/20 hover:-translate-y-0.5 group/btn"
               >
                 <span>CALL: +1 (619) 513-9994</span>
-                <span className="text-base group-hover/btn:translate-x-1 transition-transform">
-                  ↗
-                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={17}
+                  className="transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5"
+                />
               </a>
 
               <div className="flex items-center gap-2">
                 <a
                   href="sms:+16195139994"
-                  className="flex-1 text-center py-2.5 px-4 rounded-xl text-xs font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-colors"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-2.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-200/80"
                 >
-                  💬 Send SMS Text
+                  <MessageSquare aria-hidden="true" size={14} />
+                  Send SMS Text
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="py-2.5 px-4 rounded-xl text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-colors shrink-0 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-2.5 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-200/80"
                 >
-                  {copiedPhone ? "✓ Copied!" : "📋 Copy"}
+                  {copiedPhone ? (
+                    <>
+                      <Check aria-hidden="true" size={14} />
+                      Copied!
+                    </>
+                  ) : (
+                    <>
+                      <Copy aria-hidden="true" size={14} />
+                      Copy
+                    </>
+                  )}
                 </button>
               </div>
             </div>
@@ -239,18 +256,7 @@ export default function RepairHero() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 shadow-xs group-hover:scale-105 transition-transform">
-                  <svg
-                    className="w-6 h-6"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
+                  <MapPin aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <span className="text-[11px] font-bold tracking-wider uppercase text-neutral-600 bg-neutral-100 px-3 py-1 rounded-full">
                   IN-PERSON
@@ -281,7 +287,8 @@ export default function RepairHero() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-neutral-900 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-all hover:-translate-y-0.5"
               >
-                <span>Open in Google Maps ↗</span>
+                <span>Open in Google Maps</span>
+                <ArrowUpRight aria-hidden="true" size={14} />
               </a>
             </div>
           </div>
@@ -297,18 +304,7 @@ export default function RepairHero() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600 shadow-xs group-hover:scale-105 transition-transform">
-                  <svg
-                    className="w-6 h-6"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
+                  <Mail aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <span className="text-[11px] font-bold tracking-wider uppercase text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
                   PHOTO QUOTE
@@ -336,15 +332,20 @@ export default function RepairHero() {
                 href="mailto:cellrepairandaccessories@gmail.com"
                 className="flex-1 inline-flex items-center justify-center py-3 px-4 rounded-xl text-xs font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-colors"
               >
-                Send Email ↗
+                Send Email
+                <ArrowUpRight aria-hidden="true" size={14} />
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="py-3 px-3.5 rounded-xl text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-colors cursor-pointer"
+                className="inline-flex shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-100 px-3.5 py-3 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-200/80"
                 title="Copy email address"
               >
-                {copiedEmail ? "✓" : "📋"}
+                {copiedEmail ? (
+                  <Check aria-hidden="true" size={14} />
+                ) : (
+                  <Copy aria-hidden="true" size={14} />
+                )}
               </button>
             </div>
           </div>

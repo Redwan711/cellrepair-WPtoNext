@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Check, ShieldCheck, Wrench } from "lucide-react";
 
 const galleryCards = [
   {
@@ -151,7 +152,8 @@ export default function AboutStory() {
           {/* Column 1: Comprehensive Repairs */}
           <div>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#f11d4b] mb-3">
-              <span>🛠️</span> Full-Spectrum Diagnostics
+              <Wrench aria-hidden="true" size={15} />
+              Full-Spectrum Diagnostics
             </div>
             <h3 className="text-2xl font-semibold tracking-tight text-neutral-900 mb-3.5">
               Comprehensive Repairs for All Modern Electronics
@@ -176,7 +178,8 @@ export default function AboutStory() {
           {/* Column 2: Curated Protective Accessories */}
           <div>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-amber-600 mb-3">
-              <span>🛡️</span> Protection & Power
+              <ShieldCheck aria-hidden="true" size={15} />
+              Protection & Power
             </div>
             <h3 className="text-2xl font-semibold tracking-tight text-neutral-900 mb-3.5">
               Protective Gear to Extend Your Device Lifespan
@@ -188,16 +191,20 @@ export default function AboutStory() {
             {/* Perks bullets */}
             <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm text-neutral-700">
               <div className="flex items-center gap-2">
-                <span className="text-[#f11d4b]">✓</span> Free Glass Installation
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                Free Glass Installation
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[#f11d4b]">✓</span> MagSafe & Drop Armor
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                MagSafe & Drop Armor
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[#f11d4b]">✓</span> PD Fast Charging
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                PD Fast Charging
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[#f11d4b]">✓</span> In-Store Stock Daily
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                In-Store Stock Daily
               </div>
             </div>
           </div>

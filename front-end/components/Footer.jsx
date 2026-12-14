@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUp, Check, MapPin, Phone, Send } from "lucide-react";
 
 const menuLinks = [
   { label: "Home", href: "/" },
@@ -112,8 +113,17 @@ export default function Footer() {
               Cell Repair offers reliable mobile repair services using high-quality parts. Visit us during regular business hours for fast, professional walk-in support you can trust.
             </p>
             <div className="mt-5 text-xs text-neutral-500 font-light space-y-1">
-              <p>📍 Otay Ranch Town Center • Chula Vista, CA</p>
-              <p>📞 Call or Text: <a href="tel:+16195139994" className="text-neutral-300 hover:text-[#f11d4b] transition-colors">+1 (619) 513-9994</a></p>
+              <p className="flex items-center gap-1.5">
+                <MapPin aria-hidden="true" size={13} />
+                Otay Ranch Town Center • Chula Vista, CA
+              </p>
+              <p className="flex items-center gap-1.5">
+                <Phone aria-hidden="true" size={13} />
+                Call or Text:{" "}
+                <a href="tel:+16195139994" className="text-neutral-300 hover:text-[#f11d4b] transition-colors">
+                  +1 (619) 513-9994
+                </a>
+              </p>
             </div>
           </div>
 
@@ -183,19 +193,14 @@ export default function Footer() {
                 aria-label="Subscribe to newsletter"
                 className="bg-[#f11d4b] hover:bg-[#c90f38] text-white px-5 py-3 rounded-r-md transition-colors flex items-center justify-center shrink-0 cursor-pointer"
               >
-                <svg
-                  className="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                </svg>
+                <Send aria-hidden="true" size={16} />
               </button>
             </form>
 
             {submitted && (
               <p className="mt-2.5 text-xs text-emerald-400 font-medium">
-                ✓ Thank you for subscribing! We will keep you updated.
+                <Check aria-hidden="true" size={14} className="mr-1 inline" />
+                Thank you for subscribing! We will keep you updated.
               </p>
             )}
           </div>
@@ -217,7 +222,7 @@ export default function Footer() {
             className="text-neutral-400 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <span>Back to top</span>
-            <span aria-hidden="true">↑</span>
+            <ArrowUp aria-hidden="true" size={14} />
           </button>
         </div>
       </div>

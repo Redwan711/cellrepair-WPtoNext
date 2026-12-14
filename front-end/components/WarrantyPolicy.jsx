@@ -4,6 +4,15 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 
 const policies = [
   {
@@ -187,7 +196,8 @@ export default function WarrantyPolicy() {
                   {/* Covered */}
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3 flex items-center gap-1.5">
-                      <span>✓</span> What Is Covered:
+                      <Check aria-hidden="true" size={14} />
+                      What Is Covered:
                     </h4>
                     <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 font-light">
                       {p.covered.map((item, idx) => (
@@ -202,7 +212,8 @@ export default function WarrantyPolicy() {
                   {/* Not Covered / Exceptions */}
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-1.5">
-                      <span>✕</span> Exclusions & Exceptions:
+                      <X aria-hidden="true" size={14} />
+                      Exclusions & Exceptions:
                     </h4>
                     <ul className="space-y-2 text-xs sm:text-sm text-neutral-500 font-light">
                       {p.notCovered.map((item, idx) => (
@@ -246,9 +257,11 @@ export default function WarrantyPolicy() {
                         {p.title}
                       </span>
                     </div>
-                    <span className="text-neutral-400 group-hover:text-[#f11d4b] group-hover:translate-x-0.5 transition-all">
-                      →
-                    </span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={14}
+                      className="text-neutral-400 transition-all group-hover:translate-x-0.5 group-hover:text-[#f11d4b]"
+                    />
                   </a>
                 ))}
               </nav>
@@ -290,6 +303,7 @@ export default function WarrantyPolicy() {
                     href="tel:+16195139994"
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-colors shadow-xs"
                   >
+                    <Phone aria-hidden="true" size={14} />
                     <span>Call / Text (619) 513-9994</span>
                   </a>
                   <a
@@ -298,7 +312,9 @@ export default function WarrantyPolicy() {
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200/70 transition-colors"
                   >
-                    <span>Get Directions to Kiosk ↗</span>
+                    <MapPin aria-hidden="true" size={14} />
+                    <span>Get Directions to Kiosk</span>
+                    <ArrowUpRight aria-hidden="true" size={14} />
                   </a>
                 </div>
               </div>
@@ -307,13 +323,16 @@ export default function WarrantyPolicy() {
             {/* Quick Guarantees Box */}
             <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200/70 text-xs text-neutral-600 space-y-2">
               <div className="flex items-center gap-2 font-semibold text-neutral-800">
-                <span className="text-[#f11d4b]">✓</span> OEM-Quality Certified Parts
+                <ShieldCheck aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                OEM-Quality Certified Parts
               </div>
               <div className="flex items-center gap-2 font-semibold text-neutral-800">
-                <span className="text-[#f11d4b]">✓</span> Full Parts & Labor Coverage
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                Full Parts & Labor Coverage
               </div>
               <div className="flex items-center gap-2 font-semibold text-neutral-800">
-                <span className="text-[#f11d4b]">✓</span> 60-Day Safe Device Storage
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+                60-Day Safe Device Storage
               </div>
             </div>
           </div>

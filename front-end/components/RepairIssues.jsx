@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Check, Phone } from "lucide-react";
 
 const issuesData = [
   {
@@ -179,19 +180,7 @@ export default function RepairIssues() {
                     }`}
                   >
                     {isSelected && (
-                      <svg
-                        className="w-3 h-3"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="3"
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
+                      <Check aria-hidden="true" size={12} strokeWidth={3} />
                     )}
                   </div>
                 </div>
@@ -251,12 +240,13 @@ export default function RepairIssues() {
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all duration-200 shadow-lg shadow-[#f11d4b]/25 hover:-translate-y-0.5 text-center"
               >
                 Get a Quote Now
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRight aria-hidden="true" size={15} />
               </Link>
               <a
                 href="tel:+16195139994"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-neutral-300 bg-white/10 hover:bg-white/15 border border-white/10 transition-all duration-200 hover:-translate-y-0.5 text-center"
               >
+                <Phone aria-hidden="true" size={14} />
                 Call: +1 (619) 513-9994
               </a>
             </div>

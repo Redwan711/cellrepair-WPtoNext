@@ -3,11 +3,19 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import {
+  ArrowUpRight,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Star,
+  Zap,
+} from "lucide-react";
 
 const stats = [
   { value: "15,000+", label: "Devices Restored", desc: "Apple, Samsung & Android" },
   { value: "20–30m", label: "Express Turnaround", desc: "Average on-site fix time" },
-  { value: "5.0 ★", label: "Google Rating", desc: "500+ Verified local reviews" },
+  { value: "5.0", icon: Star, label: "Google Rating", desc: "500+ Verified local reviews" },
   { value: "100%", label: "Store Warranty", desc: "OEM-spec parts guaranteed" },
 ];
 
@@ -72,13 +80,16 @@ export default function AboutHero() {
 
           <div className="hidden sm:flex items-center gap-6 text-xs text-neutral-500">
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">⚡</span> 20–30 Min Express Repairs
+              <Zap aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              20–30 Min Express Repairs
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">🛡️</span> Comprehensive Parts Warranty
+              <ShieldCheck aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Comprehensive Parts Warranty
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">📍</span> Space 100, Chula Vista
+              <MapPin aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Space 100, Chula Vista
             </span>
           </div>
         </div>
@@ -116,14 +127,14 @@ export default function AboutHero() {
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all shadow-md shadow-[#f11d4b]/20 hover:-translate-y-0.5"
             >
               <span>Get a Free Repair Quote</span>
-              <span>↗</span>
+              <ArrowUpRight aria-hidden="true" size={15} />
             </Link>
             <a
               href="tel:+16195139994"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-all hover:-translate-y-0.5"
             >
               <span>Call: +1 (619) 513-9994</span>
-              <span>📞</span>
+              <Phone aria-hidden="true" size={15} />
             </a>
           </div>
         </div>
@@ -135,8 +146,9 @@ export default function AboutHero() {
               key={idx}
               className="p-6 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#f11d4b]/30 shadow-xs hover:shadow-md transition-all duration-200 group"
             >
-              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 group-hover:text-[#f11d4b] transition-colors mb-1">
+              <div className="mb-1 flex items-center gap-1.5 text-3xl font-bold tracking-tight text-neutral-900 transition-colors group-hover:text-[#f11d4b] sm:text-4xl">
                 {stat.value}
+                {stat.icon && <stat.icon aria-hidden="true" size={23} fill="currentColor" />}
               </div>
               <div className="text-xs sm:text-sm font-semibold text-neutral-800">
                 {stat.label}

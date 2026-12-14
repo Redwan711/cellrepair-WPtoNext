@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Star } from "lucide-react";
 
 const testimonials = [
   {
@@ -102,8 +103,10 @@ export default function AboutTestimonials() {
             >
               <div>
                 {/* 5 Stars Row */}
-                <div className="flex items-center gap-1 text-amber-400 text-lg mb-5">
-                  {"★".repeat(item.rating)}
+                <div className="mb-5 flex items-center gap-1 text-amber-400" aria-label={`${item.rating} out of 5 stars`}>
+                  {Array.from({ length: item.rating }, (_, star) => (
+                    <Star key={star} aria-hidden="true" size={15} fill="currentColor" />
+                  ))}
                 </div>
 
                 {/* Review Text */}
@@ -139,7 +142,7 @@ export default function AboutTestimonials() {
             className="inline-flex items-center gap-2 px-9 py-4 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all shadow-lg shadow-[#f11d4b]/25 hover:-translate-y-0.5"
           >
             <span>GET A QUOTE</span>
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRight aria-hidden="true" size={15} />
           </Link>
         </div>
       </div>

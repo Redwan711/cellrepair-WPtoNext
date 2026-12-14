@@ -130,19 +130,20 @@ body {
   text-transform: uppercase;
 }
 
-.header-book-link span,
-.header-cta span {
+.header-book-link svg,
+.header-cta svg {
   color: var(--brand);
-  font-size: 1.1em;
+  width: 1rem;
+  height: 1rem;
   transition: transform 200ms ease;
 }
 
-.header-cta span {
+.header-cta svg {
   color: var(--ink-inverse);
 }
 
-.header-book-link:hover span,
-.header-cta:hover span {
+.header-book-link:hover svg,
+.header-cta:hover svg {
   transform: translate(2px, -2px);
 }
 

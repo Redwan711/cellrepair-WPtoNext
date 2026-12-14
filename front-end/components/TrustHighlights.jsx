@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Clock, ShieldCheck, Star } from "lucide-react";
 
 const trustItems = [
   {
@@ -12,20 +13,7 @@ const trustItems = [
     title: "THOUSANDS OF DEVICES REPAIRED",
     desc: "Over the years, we have successfully restored thousands of smartphones, tablets, and smartwatches. We service Apple, Samsung, Google Pixel, Motorola, and more with certified parts.",
     tags: ["Apple", "Samsung", "Pixel", "Motorola"],
-    icon: (
-      <svg
-        className="w-6 h-6 text-[#f11d4b]"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    ),
+    icon: ShieldCheck,
     badge: "Certified Expertise",
   },
   {
@@ -35,44 +23,17 @@ const trustItems = [
     title: "FAST TURNAROUND",
     desc: "Most screen replacements and battery swaps are completed within 20 to 30 minutes. Drop off your device, enjoy shopping at Otay Ranch Town Center, and pick it up restored.",
     tags: ["Walk-Ins Welcome", "Same-Day Return", "Zero Wait"],
-    icon: (
-      <svg
-        className="w-6 h-6 text-[#f11d4b]"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-        <path d="m19 5-2-2" />
-        <path d="m5 5 2-2" />
-      </svg>
-    ),
+    icon: Clock,
     badge: "Express Service",
   },
   {
     id: "reviews",
-    stat: "5.0 ★",
+    stat: "5.0",
     statLabel: "Customer Satisfaction",
     title: "5 STAR REVIEWS & WARRANTY",
     desc: "Customer satisfaction is our highest priority. We use premium OEM-grade parts accompanied by a store warranty for all repairs performed in our Otay Ranch store.",
     tags: ["OEM-Grade Parts", "Warranty Included", "Top-Rated"],
-    icon: (
-      <svg
-        className="w-6 h-6 text-[#f11d4b]"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-      </svg>
-    ),
+    icon: Star,
     badge: "Quality Guaranteed",
   },
 ];
@@ -160,7 +121,7 @@ export default function TrustHighlights() {
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="w-14 h-14 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-center justify-center group-hover:bg-[#f11d4b]/10 group-hover:border-[#f11d4b]/20 transition-colors duration-300 shadow-sm">
-                    {item.icon}
+                    <item.icon aria-hidden="true" size={24} strokeWidth={1.8} className="text-[#f11d4b]" />
                   </div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 bg-neutral-100/80 px-3 py-1 rounded-full group-hover:text-[#f11d4b] group-hover:bg-[#f11d4b]/10 transition-colors">
                     {item.badge}
@@ -171,6 +132,9 @@ export default function TrustHighlights() {
                 <div className="mb-4">
                   <div className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 group-hover:text-[#f11d4b] transition-colors">
                     {item.stat}
+                    {item.id === "reviews" && (
+                      <Star aria-hidden="true" size={22} fill="currentColor" className="ml-1 inline" />
+                    )}
                   </div>
                   <div className="text-xs uppercase font-medium tracking-wider text-neutral-400 mt-0.5">
                     {item.statLabel}

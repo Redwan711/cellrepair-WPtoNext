@@ -4,6 +4,15 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowUpRight,
+  Car,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 
 const schedule = [
   { day: "Monday", hours: "10:00 AM – 8:00 PM", dayIndex: 1 },
@@ -234,7 +243,8 @@ export default function StoreLocation() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute bottom-4 left-4 bg-black/75 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full shadow-lg">
-                    📍 Outdoor concourse kiosk (opposite Zumiez)
+                    <MapPin aria-hidden="true" size={13} className="mr-1 inline" />
+                    Outdoor concourse kiosk (opposite Zumiez)
                   </div>
                 </div>
               )}
@@ -261,12 +271,11 @@ export default function StoreLocation() {
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-neutral-900 hover:bg-[#f11d4b] transition-all duration-200 shadow-sm shrink-0 hover:-translate-y-0.5"
               >
                 Get Directions
-                <span
+                <ArrowUpRight
                   aria-hidden="true"
+                  size={14}
                   className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                >
-                  ↗
-                </span>
+                />
               </a>
             </div>
           </div>
@@ -343,19 +352,7 @@ export default function StoreLocation() {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-white border border-black/[0.06] flex items-center justify-center text-neutral-700 group-hover:text-[#f11d4b] group-hover:border-[#f11d4b]/30 shrink-0 transition-colors">
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                        />
-                      </svg>
+                      <Phone aria-hidden="true" className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[11px] text-neutral-400 uppercase font-medium">
@@ -366,9 +363,11 @@ export default function StoreLocation() {
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs text-neutral-400 group-hover:text-[#f11d4b] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    ↗
-                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={14}
+                    className="text-neutral-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#f11d4b]"
+                  />
                 </a>
 
                 <a
@@ -377,19 +376,7 @@ export default function StoreLocation() {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-white border border-black/[0.06] flex items-center justify-center text-neutral-700 group-hover:text-[#f11d4b] group-hover:border-[#f11d4b]/30 shrink-0 transition-colors">
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                        />
-                      </svg>
+                      <Mail aria-hidden="true" className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[11px] text-neutral-400 uppercase font-medium">
@@ -400,19 +387,30 @@ export default function StoreLocation() {
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs text-neutral-400 group-hover:text-[#f11d4b] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0">
-                    ↗
-                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={14}
+                    className="shrink-0 text-neutral-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#f11d4b]"
+                  />
                 </a>
               </div>
 
               {/* Perks Row */}
               <div className="mt-5 pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
-                <span>⚡ 30-Min Fast Turnaround</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Zap aria-hidden="true" size={13} className="text-[#f11d4b]" />
+                  30-Min Fast Turnaround
+                </span>
                 <span>•</span>
-                <span>🅿️ Free Mall Parking</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Car aria-hidden="true" size={13} className="text-[#f11d4b]" />
+                  Free Mall Parking
+                </span>
                 <span>•</span>
-                <span>🛡️ Lifetime Warranty</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck aria-hidden="true" size={13} className="text-[#f11d4b]" />
+                  Lifetime Warranty
+                </span>
               </div>
             </div>
           </div>

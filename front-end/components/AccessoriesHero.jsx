@@ -3,13 +3,24 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Car,
+  Headphones,
+  MapPin,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 
 const categories = [
-  { label: "Phone Cases", icon: "📱", desc: "Slim, rugged & MagSafe" },
-  { label: "Screen Protectors", icon: "🛡️", desc: "9H glass + free install" },
-  { label: "Chargers & Power", icon: "⚡", desc: "20W–65W fast USB-C" },
-  { label: "Audio & Headsets", icon: "🎧", desc: "Studio sound & earbuds" },
-  { label: "Mounts & Wallets", icon: "🚗", desc: "Car & magnetic mounts" },
+  { label: "Phone Cases", icon: Smartphone, desc: "Slim, rugged & MagSafe" },
+  { label: "Screen Protectors", icon: ShieldCheck, desc: "9H glass + free install" },
+  { label: "Chargers & Power", icon: Zap, desc: "20W–65W fast USB-C" },
+  { label: "Audio & Headsets", icon: Headphones, desc: "Studio sound & earbuds" },
+  { label: "Mounts & Wallets", icon: Car, desc: "Car & magnetic mounts" },
 ];
 
 export default function AccessoriesHero() {
@@ -73,13 +84,16 @@ export default function AccessoriesHero() {
 
           <div className="hidden sm:flex items-center gap-6 text-xs text-neutral-500">
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">✨</span> Free Screen Protector Installation
+              <Sparkles aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Free Screen Protector Installation
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">⚡</span> MFi & PD Fast Charging
+              <Zap aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              MFi & PD Fast Charging
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">📍</span> Space 100, Otay Ranch Mall
+              <MapPin aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Space 100, Otay Ranch Mall
             </span>
           </div>
         </div>
@@ -117,43 +131,46 @@ export default function AccessoriesHero() {
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all shadow-md shadow-[#f11d4b]/20 hover:-translate-y-0.5"
             >
               <span>Call / Text Stock Inquiry: +1 (619) 513-9994</span>
-              <span>↗</span>
+              <ArrowUpRight aria-hidden="true" size={15} />
             </a>
             <Link
               href="/book-a-place"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-all hover:-translate-y-0.5"
             >
               <span>Visit Kiosk at Otay Ranch</span>
-              <span>📍</span>
+              <MapPin aria-hidden="true" size={15} />
             </Link>
           </div>
         </div>
 
         {/* Category Jump Cards Row */}
         <div data-acc-hero-anim className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 pt-4">
-          {categories.map((cat) => (
-            <div
-              key={cat.label}
-              className="p-4 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#f11d4b]/40 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-2xl group-hover:scale-110 transition-transform">
-                  {cat.icon}
-                </span>
-                <span className="text-[#f11d4b] text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                  ↓
-                </span>
+          {categories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <div
+                key={cat.label}
+                className="p-4 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#f11d4b]/40 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-neutral-700 transition-transform group-hover:scale-110 group-hover:text-[#f11d4b]">
+                    <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
+                  </span>
+                  <span className="text-[#f11d4b] opacity-0 transition-opacity group-hover:opacity-100">
+                    <ArrowDown aria-hidden="true" size={14} />
+                  </span>
+                </div>
+                <div>
+                  <h2 className="text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#f11d4b] transition-colors">
+                    {cat.label}
+                  </h2>
+                  <p className="text-[11px] text-neutral-400 font-light mt-0.5">
+                    {cat.desc}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#f11d4b] transition-colors">
-                  {cat.label}
-                </h2>
-                <p className="text-[11px] text-neutral-400 font-light mt-0.5">
-                  {cat.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

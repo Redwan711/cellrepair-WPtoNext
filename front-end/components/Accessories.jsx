@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 
 const accessoryCategories = [
   {
@@ -141,7 +142,7 @@ export default function Accessories() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-neutral-900 bg-white hover:bg-neutral-100 border border-neutral-200/90 shadow-sm hover:shadow transition-all duration-200 hover:-translate-y-0.5"
             >
               Browse Full Catalog
-              <span aria-hidden="true" className="text-[#f11d4b]">↗</span>
+              <ArrowUpRight aria-hidden="true" size={15} className="text-[#f11d4b]" />
             </Link>
           </div>
         </div>
@@ -191,7 +192,11 @@ export default function Accessories() {
                 {/* Micro Action link */}
                 <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-white/90 group-hover:text-white transition-colors">
                   <span>Available at our kiosk</span>
-                  <span className="text-[#f11d4b] group-hover:translate-x-1 transition-transform duration-200">→</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={14}
+                    className="text-[#f11d4b] transition-transform duration-200 group-hover:translate-x-1"
+                  />
                 </div>
               </div>
             </div>
@@ -212,8 +217,8 @@ export default function Accessories() {
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#f11d4b] bg-[#f11d4b]/10 border border-[#f11d4b]/20 px-3 py-1 rounded-full">
                   AND MANY MORE
                 </span>
-                <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/70 group-hover:text-white group-hover:bg-[#f11d4b] transition-all duration-300">
-                  ↗
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 group-hover:bg-[#f11d4b] group-hover:text-white">
+                  <ArrowUpRight aria-hidden="true" size={15} />
                 </span>
               </div>
 
@@ -246,7 +251,9 @@ export default function Accessories() {
                 href="tel:+16195139994"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f11d4b] hover:text-white transition-colors"
               >
-                Call to Check Stock →
+                <Phone aria-hidden="true" size={13} />
+                Call to Check Stock
+                <ArrowRight aria-hidden="true" size={13} />
               </a>
             </div>
           </div>

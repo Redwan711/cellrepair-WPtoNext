@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDown } from "lucide-react";
 
 const TOTAL_FRAMES = 120;
 const CANVAS_WIDTH = 1280;
@@ -145,19 +146,7 @@ export default function HeroScrollSequence() {
           )}
           <div className="ml-auto inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-white shadow-lg backdrop-blur-md motion-reduce:hidden">
             Scroll to explore
-            <svg
-              aria-hidden="true"
-              className="h-3.5 w-3.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 5v14" />
-              <path d="m19 12-7 7-7-7" />
-            </svg>
+            <ArrowDown aria-hidden="true" size={14} strokeWidth={1.8} />
           </div>
         </div>
       </div>

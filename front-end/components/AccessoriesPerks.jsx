@@ -1,47 +1,29 @@
 "use client";
 
 import React from "react";
+import { Check, Clock, ShieldCheck, Smartphone, Zap } from "lucide-react";
 
 const perks = [
   {
-    icon: (
-      <svg className="w-6 h-6 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    ),
+    icon: ShieldCheck,
     badge: "100% Free Service",
     title: "Free Precision Glass Installation",
     desc: "Tired of dust specks, crooked alignments, and trapped air bubbles? Every screen protector purchased at our kiosk is professionally installed by our technicians in under 2 minutes at no extra charge.",
   },
   {
-    icon: (
-      <svg className="w-6 h-6 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-        <path d="M12 18h.01" />
-      </svg>
-    ),
+    icon: Smartphone,
     badge: "Zero Guesswork",
     title: "Try Cases On Your Device First",
     desc: "Never gamble on case thickness, button click feel, or MagSafe magnetic strength from an online photo. Try any case directly onto your phone right at our kiosk counter before deciding.",
   },
   {
-    icon: (
-      <svg className="w-6 h-6 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-      </svg>
-    ),
+    icon: Zap,
     badge: "Battery Safe",
     title: "Certified Fast PD Charging",
     desc: "Generic gas station cables can degrade battery health or burn charging ports. All of our wall adapters and braided cables are MFi and Power Delivery certified with smart overvoltage protection.",
   },
   {
-    icon: (
-      <svg className="w-6 h-6 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    ),
+    icon: Clock,
     badge: "Same-Day Ready",
     title: "Instant In-Store Availability",
     desc: "Broke your charger or shattered your glass today? No need to wait 3 to 5 business days for an online delivery. Stop by Otay Ranch Town Center and grab what you need on the spot.",
@@ -76,7 +58,7 @@ export default function AccessoriesPerks() {
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="w-12 h-12 rounded-2xl bg-white border border-neutral-200/80 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-                    {perk.icon}
+                    <perk.icon aria-hidden="true" size={24} strokeWidth={1.8} className="text-[#f11d4b]" />
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#f11d4b] bg-[#f11d4b]/10 border border-[#f11d4b]/20 px-2.5 py-1 rounded-full">
                     {perk.badge}
@@ -94,7 +76,7 @@ export default function AccessoriesPerks() {
 
               <div className="mt-6 pt-4 border-t border-neutral-200/60 flex items-center gap-1.5 text-xs font-semibold text-neutral-900">
                 <span>In-Store Service</span>
-                <span className="text-[#f11d4b]">✓</span>
+                <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
               </div>
             </div>
           ))}

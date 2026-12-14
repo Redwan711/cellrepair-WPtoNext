@@ -2,25 +2,35 @@
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Lock,
+  MapPin,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
 
 const trustPillars = [
   {
-    icon: "🛡️",
+    icon: ShieldCheck,
     title: "Store Warranty",
     desc: "Comprehensive parts & labor guarantee on all completed repairs.",
   },
   {
-    icon: "🔍",
+    icon: Search,
     title: "Free Diagnostics",
     desc: "Upfront evaluation and honest pricing before any repair begins.",
   },
   {
-    icon: "🔒",
+    icon: Lock,
     title: "Data Privacy",
     desc: "Your personal data, photos, and accounts remain 100% confidential.",
   },
   {
-    icon: "⚡",
+    icon: RotateCcw,
     title: "30-Day Returns",
     desc: "Easy exchange for defective chargers, cables, or accessories.",
   },
@@ -87,13 +97,16 @@ export default function WarrantyHero() {
 
           <div className="hidden sm:flex items-center gap-6 text-xs text-neutral-500">
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">✓</span> OEM-Spec Parts
+              <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              OEM-Spec Parts
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">✓</span> No Hidden Charges
+              <Check aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              No Hidden Charges
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-[#f11d4b]">📍</span> Otay Ranch Town Center
+              <MapPin aria-hidden="true" size={14} className="text-[#f11d4b]" />
+              Otay Ranch Town Center
             </span>
           </div>
         </div>
@@ -129,13 +142,15 @@ export default function WarrantyHero() {
               href="#warranty-details"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all shadow-md shadow-[#f11d4b]/20 hover:-translate-y-0.5"
             >
-              <span>Explore Warranty Policies ↓</span>
+              <span>Explore Warranty Policies</span>
+              <ArrowDown aria-hidden="true" size={14} />
             </a>
             <a
               href="tel:+16195139994"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-all hover:-translate-y-0.5"
             >
-              <span>Questions? Call (619) 513-9994 ↗</span>
+              <span>Questions? Call (619) 513-9994</span>
+              <ArrowUpRight aria-hidden="true" size={14} />
             </a>
           </div>
         </div>
@@ -147,8 +162,8 @@ export default function WarrantyHero() {
               key={idx}
               className="p-6 rounded-2xl bg-white border border-neutral-200/80 hover:border-[#f11d4b]/30 shadow-xs hover:shadow-md transition-all duration-200 group"
             >
-              <div className="text-2xl mb-3 group-hover:scale-110 transition-transform">
-                {pillar.icon}
+              <div className="mb-3 text-[#f11d4b] transition-transform group-hover:scale-110">
+                <pillar.icon aria-hidden="true" size={25} strokeWidth={1.8} />
               </div>
               <h3 className="text-base font-semibold text-neutral-900 group-hover:text-[#f11d4b] transition-colors mb-1.5">
                 {pillar.title}

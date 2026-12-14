@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ArrowUpRight, Minus, Plus } from "lucide-react";
 
 export const warrantyFaqs = [
   {
@@ -80,11 +81,15 @@ export default function WarrantyFAQ() {
                     <span
                       className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-base font-bold transition-all duration-200 ${
                         isOpen
-                          ? "bg-[#f11d4b] text-white rotate-180"
+                          ? "bg-[#f11d4b] text-white"
                           : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                       }`}
                     >
-                      {isOpen ? "−" : "+"}
+                      {isOpen ? (
+                        <Minus aria-hidden="true" size={15} />
+                      ) : (
+                        <Plus aria-hidden="true" size={15} />
+                      )}
                     </span>
                   </button>
 
@@ -113,7 +118,7 @@ export default function WarrantyFAQ() {
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-colors shrink-0 shadow-sm"
             >
               <span>Call: +1 (619) 513-9994</span>
-              <span>↗</span>
+              <ArrowUpRight aria-hidden="true" size={14} />
             </a>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export default function CommunityBanner() {
   return (
@@ -36,7 +37,7 @@ export default function CommunityBanner() {
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-[#f11d4b] bg-white hover:bg-neutral-100 transition-all duration-200 shadow-sm hover:shadow"
             >
               <span>BOOK NOW</span>
-              <span aria-hidden="true">↗</span>
+              <ArrowUpRight aria-hidden="true" size={14} />
             </Link>
           </div>
         </div>

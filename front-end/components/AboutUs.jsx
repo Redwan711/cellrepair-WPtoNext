@@ -5,35 +5,30 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowUpRight,
+  Clock,
+  Phone,
+  ShieldCheck,
+  Star,
+  Wrench,
+} from "lucide-react";
 
 const highlights = [
   {
     title: "Premium OEM-Grade Parts",
     desc: "We only source rigorously tested parts accompanied by our warranty for enduring durability.",
-    icon: (
-      <svg className="w-5 h-5 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
+    icon: ShieldCheck,
   },
   {
     title: "Walk-In Convenience",
     desc: "No prior booking required. Our kiosk is open 7 days a week during regular business hours.",
-    icon: (
-      <svg className="w-5 h-5 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    ),
+    icon: Clock,
   },
   {
     title: "Certified Master Technicians",
     desc: "Skilled specialists handling screen lamination, micro-soldering, and intricate motherboard restoration.",
-    icon: (
-      <svg className="w-5 h-5 text-[#f11d4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-      </svg>
-    ),
+    icon: Wrench,
   },
 ];
 
@@ -120,7 +115,7 @@ export default function AboutUs() {
               {highlights.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-4">
                   <div className="w-9 h-9 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0 mt-0.5 border border-neutral-200/60">
-                    {item.icon}
+                    <item.icon aria-hidden="true" size={20} strokeWidth={1.8} className="text-[#f11d4b]" />
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-neutral-900">
@@ -141,12 +136,13 @@ export default function AboutUs() {
                 className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-[#f11d4b] hover:bg-[#c90f38] transition-all duration-200 shadow-lg shadow-[#f11d4b]/20 hover:-translate-y-0.5"
               >
                 More About Us
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRight aria-hidden="true" size={15} />
               </Link>
               <a
                 href="tel:+16195139994"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 transition-all duration-200 hover:-translate-y-0.5"
               >
+                <Phone aria-hidden="true" size={14} />
                 Call: +1 (619) 513-9994
               </a>
             </div>
@@ -188,8 +184,8 @@ export default function AboutUs() {
             {/* Floating Glassmorphic Trust Card */}
             <div className="absolute -bottom-6 -left-4 sm:-bottom-8 sm:-left-8 bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-neutral-200 shadow-xl max-w-[280px] sm:max-w-[320px] hidden sm:block">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-[#f11d4b]/10 text-[#f11d4b] flex items-center justify-center font-bold text-lg">
-                  ★
+                <div className="w-10 h-10 rounded-xl bg-[#f11d4b]/10 text-[#f11d4b] flex items-center justify-center">
+                  <Star aria-hidden="true" size={19} fill="currentColor" />
                 </div>
                 <div>
                   <div className="text-sm font-bold text-neutral-900">
